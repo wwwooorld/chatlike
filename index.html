@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Общий чат — offline (фикс)</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="wrap" role="application" aria-label="Chat app">
+    <div class="head">Общий чат</div>
+
+    <div class="body" id="panel-login">
+      <div><label for="nick">Ник</label><input id="nick" type="text" placeholder="Alex"></div>
+      <div><label for="email">Email</label><input id="email" type="email" placeholder="you@example.com"></div>
+      <div style="display:flex;gap:8px"><button id="enterBtn" class="btn">Войти</button><button id="clearBtn"
+          class="btn ghost">Очистить</button></div>
+      <div class="small center">Просто введите ник и email — чат откроется</div>
+    </div>
+
+    <div class="body hidden" id="panel-chat">
+      <div class="small center">Вы вошли как <strong id="meLabel"></strong></div>
+      <div class="chat">
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div class="composer">
+          <input id="msgInput" type="text" placeholder="Напишите сообщение..." autocomplete="off">
+          <input id="fileInput" type="file" class="file-input" accept="image/*,video/*,audio/*">
+          <button id="fileBtn" class="btn" title="Прикрепить"><i class="fa-solid fa-paperclip"></i></button>
+          <button id="micBtn" class="btn" title="Голосовой"><i class="fa-solid fa-microphone"></i></button>
+          <button id="sendBtn" class="btn" title="Отправить"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button id="logoutBtn" class="btn ghost">Выйти</button>
+        <div style="flex:1" class="small" id="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
